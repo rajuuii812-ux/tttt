@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ADVANSH TOOKIT 🔥</title>
+  <style>
+    body, html {
+      margin: 0; padding: 0; height: 100%;
+      background: black;
+      font-family: monospace;
+      color: #00ff7a;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      user-select: none;
+      color: #00ff7a;
+      font-weight: bold;
+      font-size: 24px;
+      letter-spacing: 4px;
+      transition: opacity 1s ease, transform 1.2s ease;
+    }
+    
+    #loader.fade-out {
+      opacity: 0;
+      transform: scale(1.1);
+      pointer-events: none;
+    }
+    
+    .spinner {
+      width: 120px;
+      height: 120px;
+      border: 10px solid rgba(0, 255, 122, 0.2);
+      border-top: 10px solid #00ff7a;
+      border-radius: 50%;
+      animation: spin 2s linear infinite;
+      margin-bottom: 20px;
+      box-shadow: 0 0 20px #00ff7a;
+    }
+    @keyframes spin {
+      to {transform: rotate(360deg);}
+    }
+
+    #matrix {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      background: black;
+      display: none;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+    
+    #matrix.fade-in {
+      opacity: 1;
+    }
+
+    #realPage {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+      margin: 120px auto 80px auto;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.75);
+      border-radius: 10px;
+      box-shadow: 0 0 25px #00ff7a;
+      color: #aaffaa;
+      font-size: 18px;
+      display: none;
+      min-height: 100vh;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+    }
+    
+    #realPage.fade-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* 🔥 ANIMATED TITLE COLOR */
+    #realPage h1 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 3rem;
+      animation: titleColorChange 3s infinite alternate;
+      text-shadow: 0 0 15px currentColor;
+    }
+    
+    @keyframes titleColorChange {
+      0% { color: #ff0000; text-shadow: 0 0 20px #ff0000; }
+      33% { color: #00ff00; text-shadow: 0 0 20px #00ff00; }
+      66% { color: #ffff00; text-shadow: 0 0 20px #ffff00; }
+      100% { color: #ff0000; text-shadow: 0 0 20px #ff0000; }
+    }
+    
+    .item {
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .item.fade-in {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    
+    /* 🔥 ANIMATED ITEM TITLE COLOR */
+    .item h2 {
+      margin: 0 15px 0 0;
+      font-weight: 700;
+      font-size: 1.5rem;
+      flex: 1 1 150px;
+      min-width: 150px;
+      animation: itemTitleColor 4s infinite alternate;
+      text-shadow: 0 0 10px currentColor;
+    }
+    
+    @keyframes itemTitleColor {
+      0% { color: #ff0000; }
+      25% { color: #00ff00; }
+      50% { color: #ffff00; }
+      75% { color: #00ffff; }
+      100% { color: #ff00ff; }
+    }
+    
+    /* 🔥 ANIMATED LINK COLOR */
+    .item a {
+      text-decoration: none;
+      word-break: break-word;
+      border-bottom: 1px dashed;
+      font-size: 1.1rem;
+      flex: 1 1 auto;
+      transition: all 0.3s ease;
+      animation: linkColorChange 5s infinite alternate;
+      text-shadow: 0 0 8px currentColor;
+    }
+    
+    @keyframes linkColorChange {
+      0% { color: #ff5555; border-bottom-color: #ff5555; }
+      20% { color: #55ff55; border-bottom-color: #55ff55; }
+      40% { color: #ffff55; border-bottom-color: #ffff55; }
+      60% { color: #5555ff; border-bottom-color: #5555ff; }
+      80% { color: #ff55ff; border-bottom-color: #ff55ff; }
+      100% { color: #55ffff; border-bottom-color: #55ffff; }
+    }
+    
+    .item a:hover {
+      animation: none;
+      color: #ffffff;
+      border-bottom: 1px solid #ffffff;
+      text-shadow: 0 0 15px #ffffff;
+    }
+
+    .copy-btn {
+      background: #ff0000;
+      border: none;
+      color: white;
+      padding: 5px 10px;
+      font-size: 14px;
+      cursor: pointer;
+      border-radius: 4px;
+      user-select: none;
+      flex-shrink: 0;
+      box-shadow:
+        0 0 5px #ff0000,
+        0 0 10px #ff4d4d;
+      transition: background 0.3s, transform 0.2s;
+      animation: buttonGlow 2s infinite alternate;
+    }
+    
+    @keyframes buttonGlow {
+      0% { 
+        background: #ff0000;
+        box-shadow: 0 0 5px #ff0000, 0 0 10px #ff4d4d;
+      }
+      50% { 
+        background: #ff5500;
+        box-shadow: 0 0 10px #ff5500, 0 0 20px #ff884d;
+      }
+      100% { 
+        background: #ff0000;
+        box-shadow: 0 0 5px #ff0000, 0 0 10px #ff4d4d;
+      }
+    }
+    
+    .copy-btn:hover {
+      background: #cc0000;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ff0000, 0 0 30px #ff4d4d;
+    }
+    
+    .copy-btn:active {
+      background: #990000;
+      transform: scale(0.95);
+    }
+
+    .page-logo {
+      display: block;
+      margin: 0 auto 30px auto;
+      max-width: 280px;
+      height: auto;
+      border-radius: 50%;
+      box-shadow: 
+        0 0 30px #00ff7a,
+        0 0 60px #ff0000,
+        0 0 90px #0000ff;
+      border: 4px solid #00ff7a;
+      animation: logoGlow 3s infinite alternate;
+      filter: brightness(1.2) contrast(1.1);
+    }
+
+    @keyframes logoGlow {
+      0% { 
+        box-shadow: 0 0 30px #ff0000, 0 0 60px #00ff00;
+        transform: scale(1);
+      }
+      33% { 
+        box-shadow: 0 0 40px #00ff00, 0 0 80px #ffff00;
+        transform: scale(1.02);
+      }
+      66% { 
+        box-shadow: 0 0 40px #ffff00, 0 0 80px #ff0000;
+        transform: scale(1.04);
+      }
+      100% { 
+        box-shadow: 0 0 30px #ff0000, 0 0 60px #00ff00;
+        transform: scale(1.03);
+      }
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: black;
+      text-align: center;
+      padding: 12px 0;
+      font-weight: 900;
+      font-size: 24px;
+      z-index: 20;
+      user-select: none;
+      letter-spacing: 3px;
+      opacity: 0;
+      transition: opacity 1s ease;
+      animation: footerColorChange 4s infinite alternate;
+    }
+    
+    @keyframes footerColorChange {
+      0% { 
+        color: #ff0000;
+        text-shadow: 0 0 8px #ff0000, 0 0 20px #ff1a1a, 0 0 30px #ff4d4d;
+      }
+      33% { 
+        color: #00ff00;
+        text-shadow: 0 0 8px #00ff00, 0 0 20px #1aff1a, 0 0 30px #4dff4d;
+      }
+      66% { 
+        color: #ffff00;
+        text-shadow: 0 0 8px #ffff00, 0 0 20px #ffff1a, 0 0 30px #ffff4d;
+      }
+      100% { 
+        color: #ff0000;
+        text-shadow: 0 0 8px #ff0000, 0 0 20px #ff1a1a, 0 0 30px #ff4d4d;
+      }
+    }
+    
+    footer.fade-in {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loader" role="alert" aria-live="assertive" aria-busy="true" aria-label="Loading content, please wait">
+    <div class="spinner"></div>
+    LOADING...
+  </div>
+
+  <canvas id="matrix"></canvas>
+
+  <div id="realPage" tabindex="0" aria-label="Download links">
+    <h1>ADVANSH TOOKIT 🔥</h1>
+    
+    <!-- 🔥 REAL FACE HACKER MASK IMAGE -->
+    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=500&q=80" alt="Hacker Mask Face" class="page-logo">
+    
+    <div id="linksContainer"></div>
+  </div>
+
+  <footer>SYSTEM HACKZ 💀</footer>
+
+  <script>
+    // 🔥 YAHAN PE SIRF EK BAAR 20 LINKS ADD KARO
+    const linkData = [
+      { title: "CAMERA PICHRE HACK", url: "https://gircal.onrender.com" },
+      { title: "LOCATION MAP HACK", url: "https://gift-b7w6.onrender.com" },
+      { title: "NUMBER TARGET", url: "https://richrge.onrender.com" },
+      { title: "WIFE ACESS", url: "https://freegb.onrender.com" },
+      { title: "INFO LOCATION CAM", url: "https://freenets.onrender.com" },
+      { title: "ISTAGRAM ACESS", url: "https://freefoll.onrender.com" },
+      { title: "FACEBOOK ACESS", url: "https://freefb.onrender.com" },
+      { title: "KEYLOGGER ADVANCED", url: "https://example.com/keylogger" },
+      { title: "BOTNET CONTROLLER", url: "https://example.com/botnet" },
+      { title: "CRYPTO MINER PRO", url: "https://example.com/crypto-miner" },
+      { title: "FIREWALL BYPASS", url: "https://example.com/firewall-bypass" },
+      { title: "WIFI HACKER TOOL", url: "https://example.com/wifi-hack" },
+      { title: "SOCIAL MEDIA HACK", url: "https://example.com/social-hack" },
+      { title: "EMAIL CRACKER", url: "https://example.com/email-crack" },
+      { title: "WEBCAM HACKER", url: "https://example.com/webcam-hack" },
+      { title: "MOBILE SPY TOOL", url: "https://example.com/mobile-spy" },
+      { title: "BROWSER HACKER", url: "https://example.com/browser-hack" },
+      { title: "GAME HACK TOOL", url: "https://example.com/game-hack" },
+      { title: "ANTIVIRUS BYPASS", url: "https://example.com/antivirus-bypass" },
+      { title: "ROOTKIT MASTER", url: "https://example.com/rootkit" }
+    ];
+
+    // Automatic links generation
+    function generateLinks() {
+      const container = document.getElementById('linksContainer');
+      container.innerHTML = '';
+      
+      linkData.forEach((item, index) => {
+        const linkHTML = `
+          <div class="item">
+            <h2>${item.title}</h2>
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.url}</a>
+            <button class="copy-btn" data-url="${item.url}" aria-label="Copy URL for ${item.title}">Copy</button>
+          </div>
+        `;
+        container.innerHTML += linkHTML;
+      });
+    }
+
+    window.onload = () => {
+      // Generate all links automatically
+      generateLinks();
+      
+      // Start matrix animation
+      startMatrix();
+      
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        const matrix = document.getElementById('matrix');
+        const realPage = document.getElementById('realPage');
+        const footer = document.querySelector('footer');
+        const items = document.querySelectorAll('.item');
+        
+        loader.classList.add('fade-out');
+        
+        setTimeout(() => {
+          loader.style.display = 'none';
+          matrix.style.display = 'block';
+          realPage.style.display = 'block';
+          footer.style.display = 'block';
+          
+          setTimeout(() => {
+            matrix.classList.add('fade-in');
+            
+            setTimeout(() => {
+              realPage.classList.add('fade-in');
+              footer.classList.add('fade-in');
+              
+              items.forEach((item, index) => {
+                setTimeout(() => {
+                  item.classList.add('fade-in');
+                }, index * 100);
+              });
+            }, 300);
+          }, 200);
+        }, 1000);
+      }, 5000);
+
+      // Copy button functionality
+      document.body.addEventListener('click', e => {
+        if(e.target.classList.contains('copy-btn')) {
+          const url = e.target.getAttribute('data-url');
+          if(!url) return;
+          navigator.clipboard.writeText(url).then(() => {
+            const originalText = e.target.textContent;
+            e.target.textContent = 'Copied!';
+            e.target.style.background = '#00ff7a';
+            e.target.style.boxShadow = '0 0 10px #00ff7a, 0 0 20px #00ff7a';
+            setTimeout(() => {
+              e.target.textContent = originalText;
+              e.target.style.background = '#ff0000';
+              e.target.style.boxShadow = '0 0 5px #ff0000, 0 0 10px #ff4d4d';
+            }, 1500);
+          }).catch(() => {
+            alert('Copy failed. Please copy manually.');
+          });
+        }
+      });
+    }
+
+    // Matrix animation
+    function startMatrix() {
+      const canvas = document.getElementById('matrix');
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const chars = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズヅブプエェケセテネヘメヨョレヲゲゼデベペヴアイウエオ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      const fontSize = 18;
+      const columns = Math.floor(canvas.width / fontSize);
+      const drops = [];
+
+      for (let i = 0; i < columns; i++) {
+        drops[i] = Math.random() * canvas.height;
+      }
+
+      function draw() {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#00ff7a';
+        ctx.font = fontSize + 'px monospace';
+
+        for (let i = 0; i < drops.length; i++) {
+          const text = chars.charAt(Math.floor(Math.random() * chars.length));
+          ctx.fillText(text, i * fontSize, drops[i]);
+
+          if (drops[i] > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+          drops[i] += fontSize;
+        }
+      }
+
+      setInterval(draw, 50);
+    }
+  </script>
+</body>
+</html>
